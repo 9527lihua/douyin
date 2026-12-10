@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TG MiniApp</title>
+  <!-- 官方 SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div id="info"></div>
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready(); // 通知 Telegram 页面就绪
+    tg.expand(); // 自动展开全屏（可选）
+
+    // 读取用户信息（仅前端展示，不能用来校验身份）
+    const user = tg.initDataUnsafe?.user;
+    if (user) {
+      document.getElementById('info').innerText = `Hi ${user.first_name}`;
+    }
+  </script>
+</body>
+</html>
